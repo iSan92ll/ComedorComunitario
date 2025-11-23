@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minuta - Gestión de Cocina</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f57c00'><path d='M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z'/></svg>">
+</head>
+<body class="auth-body">
+    <div class="container-fluid vh-100">
+        <div class="row h-100">
+            <!-- Left Side - Background Image -->
+            <div class="col-md-6 d-none d-md-flex auth-left">
+                <div class="auth-overlay">
+                    <div class="auth-content">
+                        <h1 class="display-4 fw-bold text-white">Minuta</h1>
+                        <p class="lead text-white">Sistema de Gestión de Cocina</p>
+                        <p class="text-white-50">Optimiza la preparación de menús y asignación de tareas en tu comedor comunitario</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Forms -->
+            <div class="col-md-6 auth-right">
+                <div class="auth-container">
+                    <!-- Login Form -->
+                    <div id="login-form" class="auth-form active">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-egg-fried text-warning" style="font-size: 4rem;"></i>
+                            <h2 class="auth-title mt-3">Iniciar Sesión</h2>
+                            <p class="text-muted">Bienvenido al sistema de gestión</p>
+                        </div>
+
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="login-numeroIden" class="form-label">Número de Identificación</label>
+                                <input type="number" class="form-control" id="login-numeroIden" required>
+                                <div class="invalid-feedback">Por favor ingresa tu número de identificación</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="login-password" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="login-password" required>
+                                <div class="invalid-feedback">Por favor ingresa tu contraseña</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 mb-3 btn-auth">
+                                Iniciar Sesión
+                            </button>
+                            <div class="text-center mt-3">
+                                <a href="#" class="text-decoration-none" id="show-recovery">
+                                    ¿Olvidaste tu contraseña?
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+
+
+                    <!-- Recovery Form -->
+                    <div id="recovery-form" class="auth-form">
+                      <div class="text-center mb-4">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f57c00'><path d='M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 5.5V7H9V5.5L3 7V9L9 10.5V12L3 13.5V15.5L9 14V16L3 17.5V19.5L9 18V22H15V18L21 19.5V17.5L15 16V14L21 15.5V13.5L15 12V10.5L21 9Z'/></svg>" 
+                        alt="Logo" width="60" height="60" class="mb-3">
+                        <h2 class="auth-title">Recuperar Contraseña</h2>
+                        <p class="text-muted">Verifica tu identidad</p>
+                      </div>
+                      
+                      <!-- Paso 1: Ingresar número de identificación -->
+                      <div id="recovery-step-1">
+                        <form id="recoveryInitForm">
+                          <div class="mb-4">
+                            <label for="recovery-numeroiden" class="form-label">Número de Identificación</label>
+                            <input type="number" class="form-control" id="recovery-numeroiden" required>
+                            <div class="form-text">Ingresa tu número de identificación registrado</div>
+                            <div class="invalid-feedback">Por favor ingresa tu número de identificación</div>
+                          </div>
+                          
+                          <button type="submit" class="btn btn-primary w-100 mb-3 btn-auth">
+                            Verificar Identidad
+                          </button>
+                          
+                          <div class="text-center">
+                            <a href="#" class="text-decoration-none" id="show-login-from-recovery">
+                              Volver al Inicio de Sesión
+                            </a>
+                          </div>
+                        </form>
+                      </div>
+                      
+                      <!-- Paso 2: Verificar últimos 4 dígitos del teléfono -->
+                        <div id="recovery-step-2" style="display: none;">
+                            <form id="recoveryVerifyForm">
+                                <div class="mb-4">
+                                    <label for="recovery-phone-verification" class="form-label">Últimos 4 dígitos del Teléfono</label>
+                                    <input type="text" class="form-control" id="recovery-phone-verification" 
+                                           maxlength="4" pattern="[0-9]{4}" required>
+                                    <div class="form-text">Ingresa los últimos 4 dígitos de tu número de teléfono registrado</div>
+                                    <div class="invalid-feedback">Por favor ingresa los 4 últimos dígitos de tu teléfono</div>
+                                </div>                          <button type="submit" class="btn btn-primary w-100 mb-3 btn-auth">
+                            Verificar Teléfono
+                          </button>
+                          
+                          <div class="text-center">
+                            <a href="#" class="text-decoration-none" id="back-to-step-1">
+                              Volver atrás
+                            </a>
+                          </div>
+                        </form>
+                      </div>
+                      
+                      <!-- Paso 3: Cambiar contraseña -->
+                      <div id="recovery-step-3" style="display: none;">
+                        <div class="alert alert-success">
+                          <i class="bi bi-check-circle"></i> 
+                          Verificación exitosa. Ahora puedes cambiar tu contraseña.
+                        </div>
+                        
+                        <form id="recoveryPasswordForm">
+                          <div class="mb-3">
+                            <label for="recovery-new-password" class="form-label">Nueva Contraseña</label>
+                            <input type="password" class="form-control" id="recovery-new-password" required>
+                            <div class="invalid-feedback">La contraseña debe tener al menos 6 caracteres</div>
+                          </div>
+                          
+                          <div class="mb-4">
+                            <label for="recovery-confirm-password" class="form-label">Confirmar Contraseña</label>
+                            <input type="password" class="form-control" id="recovery-confirm-password" required>
+                            <div class="invalid-feedback">Las contraseñas no coinciden</div>
+                          </div>
+                          
+                          <button type="submit" class="btn btn-primary w-100 mb-3 btn-auth">
+                            Cambiar Contraseña
+                          </button>
+                          
+                          <div class="text-center">
+                            <a href="#" class="text-decoration-none" id="back-to-login-from-password">
+                              Volver al Inicio de Sesión
+                            </a>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>emailjs.init('2gSZz8A2vVGT8aYOG');</script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

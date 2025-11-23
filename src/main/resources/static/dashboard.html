@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Minuta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c5530'><path d='M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z'/></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-egg-fried me-2 fs-3"></i>
+                    <span class="navbar-brand">Minuta</span>
+                </div>
+                <div class="user-info">
+                    <i class="bi bi-person-circle me-2"></i>
+                    <span id="user-name">Usuario</span>
+                    <span class="user-role-badge" id="user-role-badge">Rol</span>
+                    <button class="btn btn-sm btn-outline-light ms-3" id="logout-btn">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="sidebar-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="dashboard">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                        
+                        <!-- Sección ADMIN -->
+                        <li class="nav-item admin-section" id="user-management-link" style="display: none;">
+                            <a class="nav-link" href="#" data-section="users">
+                                <i class="bi bi-people"></i> Gestión Usuarios
+                                <span class="permission-badge">ADMIN</span>
+                            </a>
+                        </li>
+                        <li class="nav-item admin-section" id="menu-management-link" style="display: none;">
+                            <a class="nav-link" href="#" data-section="menus">
+                                <i class="bi bi-journal-text"></i> Menús Fijos
+                                <span class="permission-badge">ADMIN</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Sección JEFE -->
+                        <li class="nav-item jefe-section" id="task-management-link" style="display: none;">
+                            <a class="nav-link" href="#" data-section="tasks">
+                                <i class="bi bi-list-task"></i> Gestión de Tareas
+                                <span class="permission-badge">JEFE</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Sección EMPLEADO -->
+                        <li class="nav-item empleado-section">
+                            <a class="nav-link" href="#" data-section="my-tasks">
+                                <i class="bi bi-check-circle"></i> Mis Tareas
+                            </a>
+                        </li>
+                        
+                        <!-- Sección compartida -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="history">
+                                <i class="bi bi-clock-history"></i> Historial
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 main-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Dashboard</h1>
+                        <div id="welcome-message" class="welcome-message" style="display: none;">
+                            <i class="bi bi-info-circle"></i> <span id="welcome-text"></span>
+                        </div>
+                    </div>
+
+                    <div class="date-range-info">
+                        <h5><i class="bi bi-calendar-range"></i> Período Activo de Menús</h5>
+                        <p class="mb-0">Del 20 de Octubre al 14 de Noviembre de 2025 (4 semanas)</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row" id="stats-cards">
+                        <!-- Las estadísticas se cargarán dinámicamente -->
+                    </div>
+
+                    <!-- Today's Tasks -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-list-check"></i> Tareas de Hoy
+                                </div>
+                                <div class="card-body">
+                                    <div id="today-tasks">
+                                        <!-- Tareas de hoy se cargarán aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- My Tasks Section -->
+                <section id="my-tasks-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Mis Tareas</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-check-circle"></i> Tareas Asignadas
+                                </div>
+                                <div class="card-body">
+                                    <div id="my-tasks-list">
+                                        <!-- Mis tareas se cargarán aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- User Management Section -->
+                <section id="users-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Gestión de Usuarios</h1>
+                        <button class="btn btn-primary" id="add-user-btn">
+                            <i class="bi bi-plus-circle"></i> Nuevo Usuario
+                        </button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-people"></i> Usuarios Registrados
+                                </div>
+                                <div class="card-body">
+                                    <div id="users-list">
+                                        <!-- Lista de usuarios se cargará aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Menus Section -->
+                <section id="menus-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Menús Fijos</h1>
+                        <button class="btn btn-primary" id="add-menu-btn">
+                            <i class="bi bi-plus-circle"></i> Nuevo Menú
+                        </button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-journal-text"></i> Menús Registrados
+                                </div>
+                                <div class="card-body">
+                                    <div id="menus-list">
+                                        <!-- Lista de menús se cargará aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Menu Elements Section -->
+                <section id="menu-elements-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2" id="menu-elements-title">Elementos del Menú</h1>
+                        <button class="btn btn-primary" id="add-element-btn">
+                            <i class="bi bi-plus-circle"></i> Nuevo Elemento
+                        </button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-list-ul"></i> Elementos Registrados
+                                </div>
+                                <div class="card-body">
+                                    <div id="menu-elements-list">
+                                        <!-- Lista de elementos se cargará aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Task Management Section -->
+                <section id="tasks-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Gestión de Tareas</h1>
+                        <button class="btn btn-primary" id="add-task-btn">
+                            <i class="bi bi-plus-circle"></i> Nueva Tarea
+                        </button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-list-task"></i> Tareas Registradas
+                                </div>
+                                <div class="card-body">
+                                    <div id="tasks-list">
+                                        <!-- Lista de tareas se cargará aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- History Section -->
+                <section id="history-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Historial</h1>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="history-date" class="form-label">Filtrar por fecha:</label>
+                            <input type="date" class="form-control" id="history-date">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="history-employee" class="form-label">Filtrar por empleado:</label>
+                            <select class="form-select" id="history-employee">
+                                <option value="">Todos los empleados</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-clock-history"></i> Historial de Tareas
+                                </div>
+                                <div class="card-body">
+                                    <div id="history-list">
+                                        <!-- Historial se cargará aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
